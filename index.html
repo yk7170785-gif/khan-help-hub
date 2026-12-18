@@ -1,98 +1,236 @@
 
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KHAN HELP HUB</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="KHAN HELP HUB - Free creator tools, learning and resources for everyone.">
+<title>KHAN HELP HUB | Free Creator Tools</title>
 <style>
-body{margin:0;background:#f3f5fb;color:#172033;font-family:Arial}
-header{background:#111827;color:white;text-align:center;padding:25px}
-header h1{color:#ffc42e}
-main{max-width:650px;margin:auto;padding:18px}
-.card{background:white;padding:20px;border-radius:15px;margin:18px 0;box-shadow:0 3px 12px #0001}
-input,select{width:100%;padding:13px;margin:10px 0;box-sizing:border-box;border:1px solid #ccc;border-radius:8px;font-size:16px}
-button{background:#4338ca;color:white;border:0;padding:12px 18px;border-radius:8px;font-size:15px;cursor:pointer;margin:5px 0}
-.output{background:#f1f3f9;padding:13px;border-radius:8px;overflow-wrap:anywhere}
-footer{text-align:center;padding:20px;background:#111827;color:white}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f5fb;color:#172033;font-family:Arial,sans-serif}
+header{background:#111827;color:white;padding:25px 15px;text-align:center}
+header h1{color:#ffc52e;margin:5px;font-size:29px}
+header p{color:#d1d5db}
+nav{display:flex;justify-content:center;flex-wrap:wrap;gap:17px;margin-top:20px}
+nav a{color:white;text-decoration:none;font-size:14px}
+.hero{background:linear-gradient(135deg,#312e81,#111827);color:white;text-align:center;padding:45px 20px}
+.hero h2{font-size:30px;margin:5px}
+.hero p{line-height:1.7;color:#e0e7ff}
+.container{max-width:850px;margin:auto;padding:20px}
+.card{background:white;padding:20px;border-radius:16px;margin:18px 0;box-shadow:0 4px 18px #0000000d}
+.card h2{color:#3730a3;margin-top:0}
+input,select,textarea{width:100%;padding:13px;margin:9px 0;border:1px solid #d1d5db;border-radius:9px;font-size:15px;background:white}
+textarea{min-height:90px;resize:vertical}
+button{background:#4338ca;color:white;border:0;padding:12px 17px;border-radius:9px;font-size:14px;cursor:pointer;margin:5px 3px}
+button:hover{background:#312e81}
+.secondary{background:#e5e7eb;color:#111827}
+.output{background:#f1f3f9;padding:14px;border-radius:10px;margin-top:12px;line-height:1.7;overflow-wrap:anywhere;white-space:pre-wrap}
+.result-item{background:#f1f3f9;padding:12px;border-radius:9px;margin:9px 0;overflow-wrap:anywhere}
+.small{color:#64748b;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:13px}
+.tool{background:#f8faff;padding:17px;border-radius:13px}
+.tool h3{color:#4338ca}
+footer{background:#111827;color:white;text-align:center;padding:25px;margin-top:30px}
+footer p{color:#d1d5db}
 </style>
 </head>
 <body>
+
 <header>
 <h1>KHAN HELP HUB</h1>
 <p>Learn • Create • Grow • Help Others</p>
-<p>Sabki madad, bilkul free!</p>
+<nav>
+<a href="#home">Home</a>
+<a href="#tools">Free Tools</a>
+<a href="#learn">Learn</a>
+<a href="#about">About</a>
+</nav>
 </header>
 
-<main>
-<section class="card">
+<section class="hero" id="home">
+<h2>Create Something Amazing!</h2>
+<p>Free tools for YouTube creators and beginners.<br>
+Seekho, banao aur aage badho. Sabke liye free help!</p>
+<button onclick="document.getElementById('tools').scrollIntoView({behavior:'smooth'})">Explore Free Tools ↓</button>
+</section>
+
+<main class="container">
+<section id="tools">
+<h2>🚀 Our Free Creator Tools</h2>
+<p class="small">Choose your language and start creating.</p>
+
+<div class="card">
+<label><b>🌐 Select Language / Bhasha</b></label>
+<select id="language">
+<option value="hi">Hindi + English</option>
+<option value="en">English</option>
+</select>
+</div>
+
+<div class="card">
 <h2>🎬 YouTube Title Generator</h2>
-<p>Enter your video topic / Apne video ka topic likho.</p>
-<input id="topic" placeholder="Example: Funny Gaming Video">
-<button onclick="generate()">Generate Titles</button>
+<input id="topic" placeholder="Enter your video topic...">
+<button onclick="generateTitles()">Generate Titles</button>
 <div id="titles"></div>
-</section>
+</div>
 
-<section class="card">
-<h2>📝 YouTube Description Generator</h2>
-<input id="descTopic" placeholder="Enter video topic">
-<button onclick="makeDescription()">Generate Description</button>
-<div id="description" class="output"></div>
-<button onclick="copyText('description')">Copy Description</button>
-</section>
+<div class="card">
+<h2>📝 YouTube Description Maker</h2>
+<input id="descTopic" placeholder="Enter video topic...">
+<button onclick="generateDescription()">Generate Description</button>
+<div id="description" class="output" hidden></div>
+<button onclick="copyResult('description')">Copy Description</button>
+</div>
 
-<section class="card">
+<div class="card">
 <h2>#️⃣ Hashtag Generator</h2>
-<input id="hashTopic" placeholder="Enter video topic">
-<button onclick="makeHashtags()">Generate Hashtags</button>
-<div id="hashtags" class="output"></div>
-<button onclick="copyText('hashtags')">Copy Hashtags</button>
+<input id="hashTopic" placeholder="Enter video topic...">
+<button onclick="generateHashtags()">Generate Hashtags</button>
+<div id="hashtags" class="output" hidden></div>
+<button onclick="copyResult('hashtags')">Copy Hashtags</button>
+</div>
+
+<div class="card">
+<h2>📖 Story Idea Generator</h2>
+<input id="storyTopic" placeholder="Example: Friendship, animals, village...">
+<button onclick="generateStory()">Create Story Idea</button>
+<div id="story" class="output" hidden></div>
+<button onclick="copyResult('story')">Copy Story</button>
+</div>
+
+<div class="card">
+<h2>🎨 AI Image Prompt Maker</h2>
+<input id="imageTopic" placeholder="Example: Cute baby elephant in a forest...">
+<button onclick="generatePrompt()">Create Image Prompt</button>
+<div id="imagePrompt" class="output" hidden></div>
+<button onclick="copyResult('imagePrompt')">Copy Prompt</button>
+</div>
+</section>
+
+<section id="learn">
+<div class="card">
+<h2>📚 Free Learning Center</h2>
+<div class="grid">
+<div class="tool">
+<h3>🎥 YouTube Learning</h3>
+<p>Learn how to create videos and grow your channel.</p>
+</div>
+<div class="tool">
+<h3>💻 Digital Skills</h3>
+<p>Learn useful online and computer skills.</p>
+</div>
+<div class="tool">
+<h3>🤖 AI Learning</h3>
+<p>Discover how AI tools can help you create.</p>
+</div>
+<div class="tool">
+<h3>📱 Mobile Learning</h3>
+<p>Learn to create using your smartphone.</p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="about">
+<div class="card">
+<h2>❤️ About KHAN HELP HUB</h2>
+<p>KHAN HELP HUB is a free learning and creator platform.</p>
+<p>Our mission is to help people learn new skills, create useful content and grow together.</p>
+<p><b>Learn • Create • Grow • Help Others</b></p>
+</div>
 </section>
 </main>
 
 <footer>
+<h3>KHAN HELP HUB</h3>
+<p>Free Tools and Learning for Everyone ❤️</p>
 <p>© 2026 KHAN HELP HUB</p>
-<p>Free Tools for Everyone ❤️</p>
 </footer>
 
 <script>
-function generate(){
- let t=document.getElementById('topic').value.trim();
- if(!t){alert('Please enter a topic!');return;}
- let titles=[
-  '🔥 '+t+' | Must Watch!',
-  '😂 '+t+' | Full Entertainment',
-  '😱 You Won’t Believe This! '+t,
-  '❤️ '+t+' | Best Moments',
-  '🎯 '+t+' | New Video'
- ];
- document.getElementById('titles').innerHTML=
- titles.map(x=>'<div class="output">'+x+
- '</div><button onclick="copyValue(this)">Copy Title</button>').join('');
+function val(id){
+return document.getElementById(id).value.trim();
 }
-function copyValue(btn){
- let text=btn.previousElementSibling.innerText;
- navigator.clipboard.writeText(text).then(()=>alert('Copied!'));
+function hindi(){
+return document.getElementById('language').value==='hi';
 }
-function makeDescription(){
- let t=document.getElementById('descTopic').value.trim();
- if(!t){alert('Enter a topic!');return;}
- document.getElementById('description').innerText=
- 'Welcome to KHAN HELP HUB! ❤️\n\nToday we bring you: '+t+
- '\n\nEnjoy the video, like, share and subscribe for more content!\n\nThank you for your support!';
+function show(id,text){
+let el=document.getElementById(id);
+el.hidden=false;
+el.textContent=text;
 }
-function makeHashtags(){
- let t=document.getElementById('hashTopic').value.trim();
- if(!t){alert('Enter a topic!');return;}
- let clean=t.toLowerCase().replace(/[^a-z0-9 ]/g,'').trim().split(/\s+/).join('');
- document.getElementById('hashtags').innerText=
- '#'+clean+' #YouTube #Shorts #Entertainment #Video';
+function generateTitles(){
+let t=val('topic');
+if(!t){alert('Please enter a video topic!');return;}
+let list=hindi()?[
+'🔥 '+t+' | Zabardast Video!',
+'😱 '+t+' | Ye Zaroor Dekhna!',
+'😂 '+t+' | Full Entertainment',
+'❤️ '+t+' | Special Moments',
+'🎯 '+t+' | Best Video'
+]:[
+'🔥 '+t+' | Must Watch!',
+'😱 You Won’t Believe This! '+t,
+'😂 '+t+' | Full Entertainment',
+'❤️ '+t+' | Special Moments',
+'🎯 '+t+' | Best Moments'
+];
+let area=document.getElementById('titles');
+area.innerHTML='';
+list.forEach(title=>{
+let box=document.createElement('div');
+box.className='result-item';
+let p=document.createElement('p');
+p.textContent=title;
+let b=document.createElement('button');
+b.textContent='Copy Title';
+b.onclick=()=>copyText(title);
+box.append(p,b);
+area.append(box);
+});
 }
-function copyText(id){
- let text=document.getElementById(id).innerText;
- if(!text){alert('Generate something first!');return;}
- navigator.clipboard.writeText(text).then(()=>alert('Copied!'));
+function generateDescription(){
+let t=val('descTopic');
+if(!t){alert('Enter a video topic!');return;}
+let text=hindi()
+?'❤️ Welcome to KHAN HELP HUB!\n\nAaj ke video mein: '+t+'\n\nVideo pasand aaye toh Like, Share aur Subscribe zaroor karein.\n\nAapke support ke liye dhanyavaad! ❤️'
+:'❤️ Welcome to KHAN HELP HUB!\n\nToday’s video is about: '+t+'\n\nIf you enjoy this video, please Like, Share and Subscribe!\n\nThank you for your support! ❤️';
+show('description',text);
+}
+function generateHashtags(){
+let t=val('hashTopic');
+if(!t){alert('Enter a topic!');return;}
+let words=t.toLowerCase().replace(/[^a-z0-9 ]/g,' ').trim().split(/\s+/).filter(Boolean);
+let tag=words.join('');
+let result=['#'+tag,'#YouTube','#Shorts','#Creator','#Entertainment'];
+show('hashtags',result.join(' '));
+}
+function generateStory(){
+let t=val('storyTopic');
+if(!t){alert('Enter a story topic!');return;}
+let text=hindi()
+?'📖 Kahani ka idea: '+t+'\n\nShuruaat: Ek naye din ki shuruaat hoti hai. Ek kirdar ke saamne '+t+' se judi ek badi chunauti aati hai.\n\nBeech: Woh himmat aur samajhdari se mushkil ka saamna karta hai.\n\nAnt: Use ek zaroori seekh milti hai: kabhi haar nahi maanni chahiye.\n\nMoral: Mehnat aur achhe iraade hamesha maayne rakhte hain.'
+:'📖 Story idea: '+t+'\n\nBeginning: A character faces a new challenge connected to '+t+'.\n\nMiddle: They use courage and creativity to solve the problem.\n\nEnding: They learn an important lesson about kindness and determination.\n\nMoral: Never stop learning and trying.';
+show('story',text);
+}
+function generatePrompt(){
+let t=val('imageTopic');
+if(!t){alert('Enter an image idea!');return;}
+let text='Create a high-quality detailed illustration of '+t+'. Beautiful composition, expressive characters, balanced lighting, rich natural colours, clear subject, professional visual quality, no text, no watermark.';
+show('imagePrompt',text);
+}
+function copyText(text){
+if(navigator.clipboard && window.isSecureContext){
+navigator.clipboard.writeText(text).then(()=>alert('Copied successfully!')).catch(()=>alert('Please select and copy the text.'));
+}else{
+alert('Please select the result and copy it manually.');
+}
+}
+function copyResult(id){
+let text=document.getElementById(id).textContent;
+if(!text){alert('Generate a result first!');return;}
+copyText(text);
 }
 </script>
 </body>
