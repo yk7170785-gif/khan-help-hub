@@ -1,119 +1,99 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="KHAN HELP HUB - Free tools, tutorials and learning for everyone.">
-  <title>KHAN HELP HUB</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #f4f6fb;
-      color: #172033;
-    }
-    header {
-      background: #111827;
-      color: white;
-      padding: 25px 15px;
-      text-align: center;
-    }
-    header h1 { margin: 0; color: #fbbf24; }
-    nav { margin-top: 18px; }
-    nav a {
-      color: white;
-      margin: 8px;
-      text-decoration: none;
-    }
-    .hero {
-      text-align: center;
-      padding: 45px 15px;
-      background: #e0e7ff;
-    }
-    .hero h2 { font-size: 30px; }
-    .container {
-      max-width: 900px;
-      margin: auto;
-      padding: 20px;
-    }
-    .cards {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 15px;
-    }
-    .card {
-      background: white;
-      padding: 22px;
-      border-radius: 14px;
-      box-shadow: 0 3px 12px #00000010;
-    }
-    .card h3 { color: #4338ca; }
-    footer {
-      text-align: center;
-      padding: 25px;
-      background: #111827;
-      color: white;
-      margin-top: 30px;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KHAN HELP HUB</title>
+<style>
+body{margin:0;background:#f3f5fb;color:#172033;font-family:Arial}
+header{background:#111827;color:white;text-align:center;padding:25px}
+header h1{color:#ffc42e}
+main{max-width:650px;margin:auto;padding:18px}
+.card{background:white;padding:20px;border-radius:15px;margin:18px 0;box-shadow:0 3px 12px #0001}
+input,select{width:100%;padding:13px;margin:10px 0;box-sizing:border-box;border:1px solid #ccc;border-radius:8px;font-size:16px}
+button{background:#4338ca;color:white;border:0;padding:12px 18px;border-radius:8px;font-size:15px;cursor:pointer;margin:5px 0}
+.output{background:#f1f3f9;padding:13px;border-radius:8px;overflow-wrap:anywhere}
+footer{text-align:center;padding:20px;background:#111827;color:white}
+</style>
 </head>
 <body>
-
 <header>
-  <h1>KHAN HELP HUB</h1>
-  <p>Learn • Create • Grow • Help Others</p>
-  <nav>
-    <a href="#home">Home</a>
-    <a href="#tools">Free Tools</a>
-    <a href="#learn">Learn</a>
-    <a href="#about">About</a>
-  </nav>
+<h1>KHAN HELP HUB</h1>
+<p>Learn • Create • Grow • Help Others</p>
+<p>Sabki madad, bilkul free!</p>
 </header>
 
-<section class="hero" id="home">
-  <h2>Welcome to KHAN HELP HUB!</h2>
-  <p>Seekho, banao aur aage badho. Sabke liye free help!</p>
-  <p>Learn new skills and discover useful free tools.</p>
+<main>
+<section class="card">
+<h2>🎬 YouTube Title Generator</h2>
+<p>Enter your video topic / Apne video ka topic likho.</p>
+<input id="topic" placeholder="Example: Funny Gaming Video">
+<button onclick="generate()">Generate Titles</button>
+<div id="titles"></div>
 </section>
 
-<main class="container" id="tools">
-  <h2>Our Free Services</h2>
-  <div class="cards">
-    <div class="card">
-      <h3>🎬 YouTube Help</h3>
-      <p>Learn titles, descriptions and hashtags.</p>
-    </div>
-    <div class="card">
-      <h3>🤖 AI Prompts</h3>
-      <p>Discover creative AI prompts and ideas.</p>
-    </div>
-    <div class="card">
-      <h3>📚 Learn Online</h3>
-      <p>Learn useful digital skills step by step.</p>
-    </div>
-    <div class="card">
-      <h3>🛠️ Free Tools</h3>
-      <p>Explore helpful tools for everyday work.</p>
-    </div>
-  </div>
+<section class="card">
+<h2>📝 YouTube Description Generator</h2>
+<input id="descTopic" placeholder="Enter video topic">
+<button onclick="makeDescription()">Generate Description</button>
+<div id="description" class="output"></div>
+<button onclick="copyText('description')">Copy Description</button>
+</section>
+
+<section class="card">
+<h2>#️⃣ Hashtag Generator</h2>
+<input id="hashTopic" placeholder="Enter video topic">
+<button onclick="makeHashtags()">Generate Hashtags</button>
+<div id="hashtags" class="output"></div>
+<button onclick="copyText('hashtags')">Copy Hashtags</button>
+</section>
 </main>
 
-<section class="container" id="learn">
-  <h2>Learn Something New</h2>
-  <p>Free learning resources are coming soon!</p>
-</section>
-
-<section class="container" id="about">
-  <h2>About Us</h2>
-  <p>KHAN HELP HUB is a place to learn, create and help others.</p>
-</section>
-
 <footer>
-  <p>© 2026 KHAN HELP HUB</p>
-  <p>Made with ❤️ to help everyone.</p>
+<p>© 2026 KHAN HELP HUB</p>
+<p>Free Tools for Everyone ❤️</p>
 </footer>
 
+<script>
+function generate(){
+ let t=document.getElementById('topic').value.trim();
+ if(!t){alert('Please enter a topic!');return;}
+ let titles=[
+  '🔥 '+t+' | Must Watch!',
+  '😂 '+t+' | Full Entertainment',
+  '😱 You Won’t Believe This! '+t,
+  '❤️ '+t+' | Best Moments',
+  '🎯 '+t+' | New Video'
+ ];
+ document.getElementById('titles').innerHTML=
+ titles.map(x=>'<div class="output">'+x+
+ '</div><button onclick="copyValue(this)">Copy Title</button>').join('');
+}
+function copyValue(btn){
+ let text=btn.previousElementSibling.innerText;
+ navigator.clipboard.writeText(text).then(()=>alert('Copied!'));
+}
+function makeDescription(){
+ let t=document.getElementById('descTopic').value.trim();
+ if(!t){alert('Enter a topic!');return;}
+ document.getElementById('description').innerText=
+ 'Welcome to KHAN HELP HUB! ❤️\n\nToday we bring you: '+t+
+ '\n\nEnjoy the video, like, share and subscribe for more content!\n\nThank you for your support!';
+}
+function makeHashtags(){
+ let t=document.getElementById('hashTopic').value.trim();
+ if(!t){alert('Enter a topic!');return;}
+ let clean=t.toLowerCase().replace(/[^a-z0-9 ]/g,'').trim().split(/\s+/).join('');
+ document.getElementById('hashtags').innerText=
+ '#'+clean+' #YouTube #Shorts #Entertainment #Video';
+}
+function copyText(id){
+ let text=document.getElementById(id).innerText;
+ if(!text){alert('Generate something first!');return;}
+ navigator.clipboard.writeText(text).then(()=>alert('Copied!'));
+}
+</script>
 </body>
 </html>
